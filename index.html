@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Férias por Setor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Quadro de Funcionários e Controle de Férias</h1>
+    </header>
+    
+    <div class="container">
+        <div class="card">
+            <h2>Cadastrar Novo Funcionário</h2>
+            <form id="employeeForm">
+                <div class="form-group">
+                    <label for="name">Nome do Funcionário</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sector">Setor</label>
+                    <select id="sector" required>
+                        <option value="">Selecione um setor</option>
+                        <option value="Recepção">Recepção</option>
+                        <option value="Admissão">Admissão</option>
+                        <option value="Macroscopia">Macroscopia</option>
+                        <option value="Inclusão">Inclusão</option>
+                        <option value="Microtomia">Microtomia</option>
+                        <option value="Coloração">Coloração</option>
+                        <option value="Imunoistoquímica">Imunoistoquímica</option>
+                        <option value="Arquivo">Arquivo</option>
+                        <option value="Descarte">Descarte</option>
+                        <option value="POL">POL</option>
+                        <option value="CECAN">CECAN</option>
+                    </select>
+                </div>
+                
+                <button type="submit">Cadastrar Funcionário</button>
+            </form>
+        </div>
+        
+        <div id="alertSection" class="alert hidden">
+            <h3>Alerta de Férias em Conflito</h3>
+            <p id="alertMessage"></p>
+        </div>
+        
+        <div class="card">
+            <div class="section-title">
+                <h2>Funcionários por Setor</h2>
+                <span class="badge" id="employeeCount">0</span>
+            </div>
+            
+            <!-- Navegação por setores -->
+            <div class="sectors-nav" id="sectorsNav">
+                <!-- Os setores serão gerados via JavaScript -->
+            </div>
+            
+            <!-- Conteúdo dos setores -->
+            <div id="sectorsContent">
+                <!-- O conteúdo de cada setor será gerado via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Funcionário</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editIndex">
+                
+                <div class="form-group">
+                    <label for="editName">Nome do Funcionário</label>
+                    <input type="text" id="editName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editSector">Setor</label>
+                    <select id="editSector" required>
+                        <option value="Recepção">Recepção</option>
+                        <option value="Admissão">Admissão</option>
+                        <option value="Macroscopia">Macroscopia</option>
+                        <option value="Inclusão">Inclusão</option>
+                        <option value="Microtomia">Microtomia</option>
+                        <option value="Coloração">Coloração</option>
+                        <option value="Imunoistoquímica">Imunoistoquímica</option>
+                        <option value="Arquivo">Arquivo</option>
+                        <option value="Descarte">Descarte</option>
+                        <option value="POL">POL</option>
+                        <option value="CECAN">CECAN</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editVacationStart">Início das Férias</label>
+                    <input type="date" id="editVacationStart">
+                </div>
+                
+                <div class="form-group">
+                    <label for="editVacationEnd">Término das Férias</label>
+                    <input type="date" id="editVacationEnd">
+                </div>
+                
+                <button type="submit">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+<script src="main.js"></script>
+</body>
+</html>
